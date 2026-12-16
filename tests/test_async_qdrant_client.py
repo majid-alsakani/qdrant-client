@@ -646,3 +646,10 @@ async def test_custom_sharding(prefer_grpc):
 
     assert collection_info.config.params.shard_number == 1
     assert collection_info.config.params.sharding_method == models.ShardingMethod.CUSTOM
+
+
+@pytest.mark.asyncio
+async def test_async_client_init_without_scheme():
+    client = AsyncQdrantClient(url="qdrant:6333", check_compatibility=False)
+    assert client._client.rest_uri == "http://qdrant:6333"
+    await client.close()
